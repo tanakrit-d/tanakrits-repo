@@ -121,20 +121,20 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "32.3",
+          "buildVersion": "32.3-0.1.30",
+          "date": "2026-12-04T13:09:56Z",
+          "localizedDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.3-0.1.30\nUpstream asset: \"tv.twitch-32.3-TwitchAdBlock-0.1.30.ipa\"\n\nUpstream Release Notes\nWhat's New\n\nUpdated for Twitch 32.3.\n\nOpen Twitch links in TwitchMods. A Safari extension now comes with the app: tapping a twitch.tv channel, video or clip link in Safari opens it in TwitchMods. If you tap Cancel, an Open banner stays at the top of the page, in place of Safari's \"download Twitch\" banner. Turn it on in Settings → Apps → Safari → Extensions → Open in TwitchMods, and allow it on twitch.tv. Add ?web=1 to a link to stay in Safari. Not in the no-plugins IPA or the jailbreak packages.\n\nBigger, sharper emotes on the info card. Tapping a 7TV, BTTV or FFZ emote now shows it at full quality, and wide ones use the free space next to the name instead of shrinking into a square.\n\nFixed the info card for Twitch's global emotes. Tapping ones like <3 could say \"Error loading emote data\", because of an error on Twitch's side. Twitch fixed this in 32.3; this covers older versions.\n\nLaunch Screen no longer pulls you back. Switching tabs in the first few seconds after opening the app could jump you back to your launch tab.\n\nUnlisted VODs show up more reliably, in the right order. Recover VODs could miss them if the list loaded before they were found, put them all at the top instead of by date, and didn't work on the older profile page some people still have.\n\nNotification bell shows Off when it's off. On a channel's profile, choosing Off in the bell menu turned notifications off but kept showing the previous choice, so it looked like it didn't work.\n\nFixed profiles not loading. With ad blocking on, opening some channels' profiles could show just a Retry button, when the channel had a discount on subscriptions. The same problem could affect subscription, gifting and Bits screens and the user card in chat.\n\nSetting up Open in TwitchMods\n\n1. Settings → Apps → Safari → Extensions → Open in TwitchMods → turn it on.\n2. Under twitch.tv (or Other Websites), choose Allow. Without this step nothing happens.\n3. Tap a twitch.tv link in Safari and choose Open.\n\nOnly in the full IPA. Free AltStore/SideStore accounts: the extension needs one more app ID; if the full IPA won't install, use the no-plugins IPA.\n\nDownloads\n\n| File | Description |\n|------|-------------|\n| \"tv.twitch-32.3-TwitchAdBlock-0.1.30.ipa\" | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\n| \"tv.twitch-32.3-TwitchAdBlock-0.1.30-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\n| \"com.level3tjg.twitchadblock_0.1.30_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\n| \"com.level3tjg.twitchadblock_0.1.30_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
+          "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.3-0.1.30/tv.twitch-32.3-TwitchAdBlock-0.1.30.ipa",
+          "size": 198525933
+        },
+        {
           "version": "32.2",
           "buildVersion": "32.2-0.1.29",
           "date": "2026-12-02T10:18:56Z",
           "localizedDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.2-0.1.29\nUpstream asset: \"tv.twitch-32.2-TwitchAdBlock-0.1.29.ipa\"\n\nUpstream Release Notes\nWhat's New\n\nUnlisted broadcasts are labeled. With Recover VODs on, the unlisted and deleted past broadcasts it finds start with \"[Unlisted]\" in the list and the player, and the player now shows their own title instead of another video's. Their chat replay stays empty, because Twitch doesn't provide it for them.\n\nFixed a crash when opening an unlisted or deleted past broadcast. With 3rd-Party Emotes on, the app could close when its chat replay loaded.\n\nFixed some past broadcasts being blocked by Block Tracking. One of the servers Twitch keeps past broadcasts on is also used for ad tracking, so with Block Tracking on, videos stored there could be blocked too, including ones Recover VODs was looking for. The videos now get through and the tracking is still blocked.\n\nDownloads\n\n| File | Description |\n|------|-------------|\n| \"tv.twitch-32.2-TwitchAdBlock-0.1.29.ipa\" | Sideload IPA (AltStore / SideStore / Feather) |\n| \"tv.twitch-32.2-TwitchAdBlock-0.1.29-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore) |\n| \"com.level3tjg.twitchadblock_0.1.29_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\n| \"com.level3tjg.twitchadblock_0.1.29_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
           "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.2-0.1.29/tv.twitch-32.2-TwitchAdBlock-0.1.29.ipa",
           "size": 196746843
-        },
-        {
-          "version": "32.2",
-          "buildVersion": "32.2-0.1.28",
-          "date": "2026-12-01T01:19:38Z",
-          "localizedDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.2-0.1.28\nUpstream asset: \"tv.twitch-32.2-TwitchAdBlock-0.1.28.ipa\"\n\nUpstream Release Notes\nWhat's New\r\n\r\n7TV, BTTV and FFZ emotes in VOD chat replay. The chat that plays alongside a past broadcast now shows the channel's 7TV, BTTV and FFZ emotes, just like live chat. Wide emotes show at their full width. Uses your existing 3rd-Party Emotes setting.\r\n\r\nRecover VODs. A channel's unlisted and deleted past broadcasts now show up in its Videos list and play, as long as the video is still on Twitch's servers. They play at your Default Quality, and Unmute VODs works on them too. Experimental and off by default: turn it on in Settings → Home & Playback → Past Broadcasts (VODs) → Recover VODs, then restart Twitch.\r\n\r\nFewer VODs that refuse to play. Normal past broadcasts no longer get caught up in the experimental VOD features, and Unmute VODs goes easier on Twitch's servers, so videos should load more reliably. Muted-for-music sections on VODs that use the newer video format now turn green when their sound is back.\r\n\r\nWatch sub-only VODs. Past broadcasts that are limited to subscribers now play. It works while the video is still on Twitch's servers, and plays at your Default Quality (the Wi‑Fi or cellular one, whichever you're on). Experimental and off by default: turn it on in Settings → Home & Playback → Past Broadcasts (VODs) → Watch Sub-Only VODs, then restart Twitch.\r\n\r\nUnmute VODs. Parts of a past broadcast that Twitch muted for music get their sound back, as long as Twitch still has the original audio (usually for a day or two after the stream). Sections with their sound back show in green on the seek bar instead of red. Some qualities keep more than others, so a section may be restored at one quality and not another. It's experimental and off by default: turn it on in Settings → Home & Playback → Past Broadcasts (VODs) → Unmute VODs, then restart Twitch.\r\n\r\nEmote info for 7TV, BTTV and FFZ emotes. Tapping one used to say \"Error loading emote data\". It now shows the emote, its name, where it's from and, for 7TV and FFZ, who made it.\r\n\r\nPast Broadcasts settings screen. The VOD options (Unmute VODs, Watch Sub-Only VODs, Recover VODs) now live on their own screen under Settings → Home & Playback → Past Broadcasts (VODs), so the main settings list stays short. The first time you turn on Watch Sub-Only VODs or Recover VODs you'll get a quick reminder to support the streamer.\r\n\r\nDefault Quality. Pick the quality streams open in, so you don't have to set it every time. If a stream doesn't have it, you get the next one down, and your choice is never forgotten. You can pick a different one for cellular. Changing the quality on a stream still works and only affects that stream. It's in Settings → Home & Playback, and stays on Twitch Default until you change it.\r\n\r\nDownloads\r\n\r\n| File | Description |\r\n|------|-------------|\r\n| \"tv.twitch-32.2-TwitchAdBlock-0.1.28.ipa\" | Sideload IPA (AltStore / SideStore / Feather) |\r\n| \"tv.twitch-32.2-TwitchAdBlock-0.1.28-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore) |\r\n| \"com.level3tjg.twitchadblock_0.1.28_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\r\n| \"com.level3tjg.twitchadblock_0.1.28_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
-          "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.2-0.1.28/tv.twitch-32.2-TwitchAdBlock-0.1.28.ipa",
-          "size": 196744901
         }
       ],
       "appPermissions": {
@@ -159,12 +159,12 @@
           "NSUserTrackingUsageDescription": "Your iOS advertising ID and device data will be used to support creators and provide a personal ad experience."
         }
       },
-      "version": "32.2",
-      "buildVersion": "32.2-0.1.29",
-      "versionDate": "2026-12-02T10:18:56Z",
-      "versionDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.2-0.1.29\nUpstream asset: \"tv.twitch-32.2-TwitchAdBlock-0.1.29.ipa\"\n\nUpstream Release Notes\nWhat's New\n\nUnlisted broadcasts are labeled. With Recover VODs on, the unlisted and deleted past broadcasts it finds start with \"[Unlisted]\" in the list and the player, and the player now shows their own title instead of another video's. Their chat replay stays empty, because Twitch doesn't provide it for them.\n\nFixed a crash when opening an unlisted or deleted past broadcast. With 3rd-Party Emotes on, the app could close when its chat replay loaded.\n\nFixed some past broadcasts being blocked by Block Tracking. One of the servers Twitch keeps past broadcasts on is also used for ad tracking, so with Block Tracking on, videos stored there could be blocked too, including ones Recover VODs was looking for. The videos now get through and the tracking is still blocked.\n\nDownloads\n\n| File | Description |\n|------|-------------|\n| \"tv.twitch-32.2-TwitchAdBlock-0.1.29.ipa\" | Sideload IPA (AltStore / SideStore / Feather) |\n| \"tv.twitch-32.2-TwitchAdBlock-0.1.29-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore) |\n| \"com.level3tjg.twitchadblock_0.1.29_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\n| \"com.level3tjg.twitchadblock_0.1.29_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
-      "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.2-0.1.29/tv.twitch-32.2-TwitchAdBlock-0.1.29.ipa",
-      "size": 196746843
+      "version": "32.3",
+      "buildVersion": "32.3-0.1.30",
+      "versionDate": "2026-12-04T13:09:56Z",
+      "versionDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.3-0.1.30\nUpstream asset: \"tv.twitch-32.3-TwitchAdBlock-0.1.30.ipa\"\n\nUpstream Release Notes\nWhat's New\n\nUpdated for Twitch 32.3.\n\nOpen Twitch links in TwitchMods. A Safari extension now comes with the app: tapping a twitch.tv channel, video or clip link in Safari opens it in TwitchMods. If you tap Cancel, an Open banner stays at the top of the page, in place of Safari's \"download Twitch\" banner. Turn it on in Settings → Apps → Safari → Extensions → Open in TwitchMods, and allow it on twitch.tv. Add ?web=1 to a link to stay in Safari. Not in the no-plugins IPA or the jailbreak packages.\n\nBigger, sharper emotes on the info card. Tapping a 7TV, BTTV or FFZ emote now shows it at full quality, and wide ones use the free space next to the name instead of shrinking into a square.\n\nFixed the info card for Twitch's global emotes. Tapping ones like <3 could say \"Error loading emote data\", because of an error on Twitch's side. Twitch fixed this in 32.3; this covers older versions.\n\nLaunch Screen no longer pulls you back. Switching tabs in the first few seconds after opening the app could jump you back to your launch tab.\n\nUnlisted VODs show up more reliably, in the right order. Recover VODs could miss them if the list loaded before they were found, put them all at the top instead of by date, and didn't work on the older profile page some people still have.\n\nNotification bell shows Off when it's off. On a channel's profile, choosing Off in the bell menu turned notifications off but kept showing the previous choice, so it looked like it didn't work.\n\nFixed profiles not loading. With ad blocking on, opening some channels' profiles could show just a Retry button, when the channel had a discount on subscriptions. The same problem could affect subscription, gifting and Bits screens and the user card in chat.\n\nSetting up Open in TwitchMods\n\n1. Settings → Apps → Safari → Extensions → Open in TwitchMods → turn it on.\n2. Under twitch.tv (or Other Websites), choose Allow. Without this step nothing happens.\n3. Tap a twitch.tv link in Safari and choose Open.\n\nOnly in the full IPA. Free AltStore/SideStore accounts: the extension needs one more app ID; if the full IPA won't install, use the no-plugins IPA.\n\nDownloads\n\n| File | Description |\n|------|-------------|\n| \"tv.twitch-32.3-TwitchAdBlock-0.1.30.ipa\" | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\n| \"tv.twitch-32.3-TwitchAdBlock-0.1.30-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\n| \"com.level3tjg.twitchadblock_0.1.30_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\n| \"com.level3tjg.twitchadblock_0.1.30_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
+      "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.3-0.1.30/tv.twitch-32.3-TwitchAdBlock-0.1.30.ipa",
+      "size": 198525933
     },
     {
       "name": "YouTube",
@@ -353,6 +353,17 @@
   ],
   "news": [
     {
+      "appID": "tv.twitch",
+      "title": "32.3 - 04 Dec",
+      "identifier": "tv.twitch-release-32.3-0.1.30",
+      "caption": "Update for TwitchAdBlock available!",
+      "date": "2026-12-04T13:09:56Z",
+      "tintColor": "#9146FF",
+      "imageURL": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/twitch/news.png",
+      "notify": true,
+      "url": "https://github.com/tanakrit-d/tanakrits-repo/releases/tag/twitch-adblock-v32.3-0.1.30"
+    },
+    {
       "appID": "com.google.ios.youtube",
       "title": "21.47.6 - 03 Dec",
       "identifier": "com.google.ios.youtube-release-1.2.0",
@@ -373,17 +384,6 @@
       "imageURL": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/twitch/news.png",
       "notify": true,
       "url": "https://github.com/tanakrit-d/tanakrits-repo/releases/tag/twitch-adblock-v32.2-0.1.29"
-    },
-    {
-      "appID": "tv.twitch",
-      "title": "32.2 - 01 Dec",
-      "identifier": "tv.twitch-release-32.2-0.1.28",
-      "caption": "Update for TwitchAdBlock available!",
-      "date": "2026-12-01T01:19:38Z",
-      "tintColor": "#9146FF",
-      "imageURL": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/twitch/news.png",
-      "notify": true,
-      "url": "https://github.com/tanakrit-d/tanakrits-repo/releases/tag/twitch-adblock-v32.2-0.1.28"
     },
     {
       "appID": "mod.balatro.multiplayer.pvp",
