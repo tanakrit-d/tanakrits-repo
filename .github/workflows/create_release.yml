@@ -56,6 +56,7 @@ jobs:
       APP_KEY: ${{ matrix.app.key }}
       APP_NAME: ${{ matrix.app.app_name }}
       UPSTREAM_REPOSITORY: ${{ matrix.app.repo_url }}
+      UPSTREAM_SOURCE_URL: ${{ matrix.app.upstream_source_url || '' }}
       UPSTREAM_TAG_REGEX: ${{ matrix.app.upstream_tag_regex || '' }}
       TRANSFORMATION: ${{ matrix.app.transformation }}
     steps:
@@ -70,7 +71,9 @@ jobs:
       - name: Find latest matching upstream release
         id: release
         run: |
-          if [[ -n "$UPSTREAM_TAG_REGEX" ]]; then
+          if [[ -n "$UPSTREAM_SOURCE_URL" ]]; then
+            python mirror.py select
+          elif [[ -n "$UPSTREAM_TAG_REGEX" ]]; then
             gh api --paginate --slurp "repos/${UPSTREAM_REPOSITORY}/releases?per_page=100" | jq 'flatten' | python mirror.py select
           else
             gh api "repos/${UPSTREAM_REPOSITORY}/releases/latest" | python mirror.py select

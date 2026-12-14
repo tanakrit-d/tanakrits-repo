@@ -203,9 +203,17 @@ def validate_config(config: dict[str, Any]) -> None:
             raise ValueError(f"{key}.repo_url must use owner/name form")
         for field in ("icon_url", "image_url"):
             require_url(app[field], f"{key}.{field}")
+        if "upstream_source_url" in app:
+            require_url(app["upstream_source_url"], f"{key}.upstream_source_url")
         template = app["output_name"]
-        if re.search(r"\{(?!version\}|asset_name\})", template):
+        if re.search(r"\{(?!version\}|asset_name\}|build_version\})", template):
             raise ValueError(f"{key}: unknown output_name placeholder")
+        if "{build_version}" in template and (
+            "upstream_source_url" not in app or "build_version_regex" not in app
+        ):
+            raise ValueError(
+                f"{key}: build_version requires a source URL and build version pattern"
+            )
         if (
             Path(template).name != template
             or "\\" in template

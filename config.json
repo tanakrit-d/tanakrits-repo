@@ -13,11 +13,12 @@
     "apps": {
         "apollo-reborn": {
             "repo_url": "Apollo-Reborn/Apollo-Reborn",
+            "upstream_source_url": "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/refs/heads/main/apps_glass.json",
             "app_id": "com.christianselig.Apollo",
             "app_name": "Apollo",
             "developer_name": "Christian Selig (& Apollo-Reborn contributors)",
             "subtitle": "Apollo for Reddit with ApolloReborn",
-            "localized_description": "Apollo-Reborn is the community-maintained Apollo sideload build powered by the Apollo-Reborn tweak.\n\nIt restores custom API support, media fixes, uploads, inline media, translation, saved categories, Liquid Glass support on iOS 26+, and the rest of the project's ongoing fixes and enhancements.\n\nThis source mirrors the GLASS Icons variant, which bundles the Liquid Glass alternate icon catalog without the iOS 26 UI runtime opt-in, so legacy UIKit behaviors such as the bottom tab bar swipe gesture are preserved.\n\nThis source is intended for AltStore Classic, SideStore, and Feather. Apollo-Reborn is not compatible with AltStore PAL.\n\nThis project is not affiliated with Apollo or Christian Selig.",
+            "localized_description": "Apollo-Reborn is the community-maintained Apollo sideload build powered by the Apollo-Reborn tweak.\n\nIt restores custom API support, media fixes, uploads, inline media, translation, saved categories, Liquid Glass support on iOS 26+, and the rest of the project's ongoing fixes and enhancements.\n\nThis source mirrors Apollo Reborn with app extensions, widgets, and alternate icons. Liquid Glass is available on iOS 26 and later, with a classic appearance option in Settings.\n\nThis source is intended for AltStore Classic, SideStore, and Feather. Apollo-Reborn is not compatible with AltStore PAL.\n\nThis project is not affiliated with Apollo or Christian Selig.",
             "caption": "Update for Apollo available!",
             "tint_colour": "#F0542D",
             "image_url": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/apollo/news.png",
@@ -43,13 +44,14 @@
                     "NSFaceIDUsageDescription": "Unlock Apollo when re-opening in order to prevent unauthorized access."
                 }
             },
-            "upstream_asset_regex": "^Apollo-Reborn-[0-9]+\\.[0-9]+\\.[0-9]+-GLASS\\.ipa$",
+            "upstream_asset_regex": "^Apollo-Reborn-[0-9]+\\.[0-9]+\\.[0-9]+(?:-GLASS)?\\.ipa$",
             "version_regex": "(?:^|_)[vV]?(?<version>[0-9]+(?:\\.[0-9]+)+)$",
             "mirror_tag_prefix": "apollo-reborn-glass-v",
-            "mirror_asset_regex": "^Apollo_with_Apollo-Reborn-[0-9]+(?:\\.[0-9]+)+-GLASS\\.ipa$",
-            "output_name": "Apollo_with_Apollo-Reborn-{version}-GLASS.ipa",
-            "transformation": "apollo_bundle_versions",
-            "runner": "macos-latest"
+            "mirror_asset_regex": "^Apollo_with_Apollo-Reborn-[0-9]+(?:\\.[0-9]+)+-(?:GLASS|build[0-9]+)\\.ipa$",
+            "build_version_regex": "^Apollo_with_Apollo-Reborn-[0-9]+(?:\\.[0-9]+)+-build(?<build>[0-9]+)\\.ipa$",
+            "output_name": "Apollo_with_Apollo-Reborn-{version}-build{build_version}.ipa",
+            "transformation": "none",
+            "runner": "ubuntu-latest"
         },
         "plezy": {
             "repo_url": "edde746/plezy",

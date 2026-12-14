@@ -12,8 +12,10 @@ import uuid
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
+from urllib.request import urlopen
 
 from update import (
+    app_build_version,
     compile_pattern,
     display_version,
     load_json,
@@ -22,7 +24,9 @@ from update import (
 )
 
 
-def select_release(release: dict[str, Any], app: dict[str, Any]) -> dict[str, str]:
+def select_release(
+    release: dict[str, Any], app: dict[str, Any], *, build_version: str = ""
+) -> dict[str, str]:
     if not app.get("updates_enabled", True):
         raise ValueError("Updates are disconnected for this archived app")
     if release.get("draft") or (
@@ -59,19 +63,27 @@ def select_release(release: dict[str, Any], app: dict[str, Any]) -> dict[str, st
             f"Expected exactly one supported IPA for {tag}; found {len(candidates)}"
         )
     asset = candidates[0]
-    output = app["output_name"].format(version=version, asset_name=asset["name"])
+    output = app["output_name"].format(
+        version=version, asset_name=asset["name"], build_version=build_version
+    )
     if not re.fullmatch(r"[A-Za-z0-9_.+-]+\.ipa", output):
         raise ValueError(f"Unsafe IPA filename: {output}")
     if not re.fullmatch(app["mirror_asset_regex"], output):
         raise ValueError(
             f"Mirrored filename does not match mirror_asset_regex: {output}"
         )
-    # Check the updater can also derive the displayed version before publishing.
-    display_version(
-        {"tag_name": mirror_tag, "body": f"Upstream asset: `{asset['name']}`"},
-        {"name": output},
-        app,
-    )
+    # Check the updater can derive the version metadata before publishing.
+    mirrored_release = {
+        "tag_name": mirror_tag,
+        "body": f"Upstream asset: `{asset['name']}`",
+    }
+    mirrored_asset = {"name": output}
+    display_version(mirrored_release, mirrored_asset, app)
+    if (
+        build_version
+        and app_build_version(mirrored_release, mirrored_asset, app) != build_version
+    ):
+        raise ValueError("Mirrored filename does not encode the upstream buildVersion")
     return {
         "available": "true",
         "tag": tag,
@@ -82,6 +94,46 @@ def select_release(release: dict[str, Any], app: dict[str, Any]) -> dict[str, st
         "output_name": output,
         "notes": release.get("body") or "",
     }
+
+
+def select_source_release(
+    source: dict[str, Any], app: dict[str, Any]
+) -> dict[str, str]:
+    entries = [
+        entry for entry in source["apps"] if entry["bundleIdentifier"] == app["app_id"]
+    ]
+    if len(entries) != 1 or not entries[0].get("versions"):
+        raise ValueError(f"Expected one upstream app with versions for {app['app_id']}")
+    latest = entries[0]["versions"][0]
+    build = latest["buildVersion"]
+    if not isinstance(build, str) or not re.fullmatch(r"[1-9][0-9]*", build):
+        raise ValueError("Upstream source must declare a positive numeric buildVersion")
+
+    asset_url = latest["downloadURL"]
+    prefix = f"https://github.com/{app['repo_url']}/releases/download/"
+    match = re.fullmatch(re.escape(prefix) + r"([\w.-]+)/([\w.+-]+\.ipa)", asset_url)
+    if not match:
+        raise ValueError(
+            "Upstream source IPA must be a release asset in the configured repository"
+        )
+    tag, asset_name = match.groups()
+    selected = select_release(
+        {
+            "tag_name": tag,
+            "body": latest.get("localizedDescription"),
+            "assets": [{"name": asset_name, "browser_download_url": asset_url}],
+        },
+        app,
+        build_version=build,
+    )
+    if latest["version"] != selected["version"]:
+        raise ValueError("Upstream source version does not match its release tag")
+    return selected
+
+
+def fetch_source_release(app: dict[str, Any]) -> dict[str, str]:
+    with urlopen(app["upstream_source_url"], timeout=30) as response:
+        return select_source_release(json.load(response), app)
 
 
 def select_latest_release(
@@ -158,7 +210,9 @@ def plan_mirrors(config: dict[str, Any], repository: str) -> list[dict[str, Any]
         if not app.get("updates_enabled", True):
             continue
         endpoint = f"repos/{app['repo_url']}/releases"
-        if app.get("upstream_tag_regex"):
+        if app.get("upstream_source_url"):
+            selected = fetch_source_release(app)
+        elif app.get("upstream_tag_regex"):
             if endpoint not in upstream_streams:
                 pages = fetch_upstream_releases(
                     endpoint + "?per_page=100", paginate=True
@@ -199,13 +253,16 @@ def main() -> None:
     if args.command == "select":
         config = load_json(Path("config.json"))
         validate_config(config)
-        release = json.load(sys.stdin)
         app = config["apps"][os.environ["APP_KEY"]]
-        values = (
-            select_latest_release(release, app)
-            if isinstance(release, list)
-            else select_release(release, app)
-        )
+        if app.get("upstream_source_url"):
+            values = fetch_source_release(app)
+        else:
+            release = json.load(sys.stdin)
+            values = (
+                select_latest_release(release, app)
+                if isinstance(release, list)
+                else select_release(release, app)
+            )
     else:
         values = check_release(
             os.environ["GITHUB_REPOSITORY"],

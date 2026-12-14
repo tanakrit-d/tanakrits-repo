@@ -49,10 +49,8 @@ class SourceTests(unittest.TestCase):
             if existing is None:
                 continue
             for version in existing["versions"]:
-                release = self.release(
-                    [version["downloadURL"].rsplit("/", 1)[1]],
-                    app["mirror_tag_prefix"] + version["buildVersion"],
-                )
+                _, tag, name = version["downloadURL"].rsplit("/", 2)
+                release = self.release([name], tag)
                 release["published_at"] = version["date"]
                 release["assets"][0]["size"] = version["size"]
                 release["assets"][0]["browser_download_url"] = version["downloadURL"]
@@ -89,11 +87,12 @@ class SourceTests(unittest.TestCase):
         for tag in ("v1.15.11_3.8.5", "v3.8.5", "3.8.5"):
             with self.subTest(tag=tag):
                 release = self.release(["Apollo-Reborn-3.8.5-GLASS.ipa"], tag)
-                selected = mirror.select_release(release, app)
+                selected = mirror.select_release(release, app, build_version="300")
                 self.assertEqual(selected["version"], "3.8.5")
                 self.assertEqual(selected["mirror_tag"], "apollo-reborn-glass-v3.8.5")
                 self.assertEqual(
-                    selected["output_name"], "Apollo_with_Apollo-Reborn-3.8.5-GLASS.ipa"
+                    selected["output_name"],
+                    "Apollo_with_Apollo-Reborn-3.8.5-build300.ipa",
                 )
         for tag in ("v1.15.11_3.8.5-beta", "v1.15.11_invalid"):
             with (
@@ -103,6 +102,49 @@ class SourceTests(unittest.TestCase):
                 mirror.select_release(
                     self.release(["Apollo-Reborn-3.8.5-GLASS.ipa"], tag), app
                 )
+
+    def test_apollo_feed_drives_mirror_selection_and_build_version(self):
+        app = self.config["apps"]["apollo-reborn"]
+        url = (
+            "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/"
+            "v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa"
+        )
+        version = {
+            "version": "4.2.1",
+            "buildVersion": "306",
+            "downloadURL": url,
+            "localizedDescription": "Upstream release notes",
+        }
+        source = {"apps": [{"bundleIdentifier": app["app_id"], "versions": [version]}]}
+        selected = mirror.select_source_release(source, app)
+        self.assertEqual(selected["asset_url"], url)
+        self.assertEqual(selected["notes"], version["localizedDescription"])
+        self.assertEqual(
+            selected["output_name"], "Apollo_with_Apollo-Reborn-4.2.1-build306.ipa"
+        )
+
+        release = self.release([selected["output_name"]], selected["mirror_tag"])
+        legacy = self.release(
+            ["Apollo_with_Apollo-Reborn-4.1.0-GLASS.ipa"], "apollo-reborn-glass-v4.1.0"
+        )
+        matches = update.app_releases([release, legacy], app)
+        self.assertEqual(
+            [
+                update.app_build_version(release, asset, app)
+                for release, asset in matches
+            ],
+            ["306", "4.1.0"],
+        )
+
+        for change in (
+            {"version": "4.2.0"},
+            {"buildVersion": "4.2.1"},
+            {"downloadURL": url.replace("4.2.1.ipa", "4.2.1-NOEXTENSIONS.ipa")},
+            {"downloadURL": url.replace("github.com", "example.org")},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                source["apps"][0]["versions"] = [{**version, **change}]
+                mirror.select_source_release(source, app)
 
     def test_youtube_prefers_modern_variant_regardless_of_order(self):
         names = [
