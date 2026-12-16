@@ -122,19 +122,19 @@
       "versions": [
         {
           "version": "32.4",
+          "buildVersion": "32.4-0.1.35",
+          "date": "2026-12-16T20:54:21Z",
+          "localizedDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.4-0.1.35\nUpstream asset: \"tv.twitch-32.4-TwitchAdBlock-0.1.35.ipa\"\n\nUpstream Release Notes\nWhat's New\r\n\r\nNew Belarus server with full quality. The built-in servers are now Portugal and Belarus (both up to 1080p), with Russia and Serbia kept as backups. This already reached your app through the server list.\r\n\r\nServer menu shows which servers are capped at 720p. Twitch only offers up to 720p through some servers (Russia and Serbia); they're now marked \"up to 720p\" in the country menu.\r\n\r\nFaster server picked when you open a stream. The app could stay on a server that had become much slower than the others (for example one it picked before it had finished checking them all). It now moves to a faster one when you open a stream, never in the middle of one.\r\n\r\nChat keeps up with the stream. Channels without a chat delay now show messages as soon as they arrive. Some streamers turn on a chat delay (2–6 seconds) so their mods can remove messages before viewers see them; that's kept unless you turn on the new Remove Chat Delay setting (Chat → Messages).\r\n\r\nEmote Size and Chat Text Size apply after a restart. Changing them while chat was open could leave some lines with small emotes and cut-off names. The settings now say to restart Twitch after changing them.\r\n\r\nFewer ways for Twitch to see your real country. With the proxy on, Twitch's app check, its sign-in session and the video player's own reports back to Twitch now go through the proxy too, not just the stream.\r\n\r\nHome feed previews go through the proxy. The feed fetched its stream previews straight from your own connection, so Twitch still saw your real country and put ads in them even with the proxy on. They now go through the proxy like every other stream.\r\n\r\nFewer wasted checks after proxy logins change. When the built-in servers get new passwords, the app stops re-testing the old ones in the background.\r\n\r\nDownloads\r\n\r\n| File | Description |\r\n|------|-------------|\r\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.35.ipa\" | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\r\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.35-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\r\n| \"com.level3tjg.twitchadblock_0.1.35_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\r\n| \"com.level3tjg.twitchadblock_0.1.35_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
+          "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.4-0.1.35/tv.twitch-32.4-TwitchAdBlock-0.1.35.ipa",
+          "size": 200144394
+        },
+        {
+          "version": "32.4",
           "buildVersion": "32.4-0.1.34",
           "date": "2026-12-14T20:37:11Z",
           "localizedDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.4-0.1.34\nUpstream asset: \"tv.twitch-32.4-TwitchAdBlock-0.1.34.ipa\"\n\nUpstream Release Notes\nWhat's New\n\nEmote picker loads much faster on far-away connections. When 7TV is slow to answer each request (common far from its servers), the picker no longer mistakes that for a slow connection: it keeps many downloads going and stops throwing away half-finished ones while you scroll.\n\nThe picker fills in top to bottom, and once everything on screen has loaded it keeps loading the rest of the channel's emotes in the background. Emotes that arrive while the picker is open show up without reopening it.\n\nEmote Storage setting. Chat → Emote Storage sets how much space saved emote images can use: 100 MB, 250 MB, 500 MB (default) or 1 GB.\n\nNo more blank space at the top of Live. With \"Hide From Channels You Follow\" on, the space it left could stay empty above the first stream.\n\nFollowing and unfollowing channels gets through. Twitch could turn the request down as failing its app check.\n\nOpen in TwitchMods follows you around twitch.tv. After moving to another page on the site (like a category), the banner's Open button now opens that page instead of the one you first landed on.\n\nAudio Only on DJ channels. Channels in Twitch's DJ program now offer Audio Only in the player settings like any other channel.\n\nDownloads\n\n| File | Description |\n|------|-------------|\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.34.ipa\" | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.34-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\n| \"com.level3tjg.twitchadblock_0.1.34_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\n| \"com.level3tjg.twitchadblock_0.1.34_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
           "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.4-0.1.34/tv.twitch-32.4-TwitchAdBlock-0.1.34.ipa",
           "size": 200132402
-        },
-        {
-          "version": "32.4",
-          "buildVersion": "32.4-0.1.32",
-          "date": "2026-12-08T23:13:47Z",
-          "localizedDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.4-0.1.32\nUpstream asset: \"tv.twitch-32.4-TwitchAdBlock-0.1.32.ipa\"\n\nUpstream Release Notes\nWhat's New\r\n\r\nTwitch 32.4. Built for the latest Twitch version.\r\n\r\nTapping the top of chat works again. With Hide Channel Bar on, the messages that moved up into the bar's old space couldn't be tapped (usernames, emotes), most noticeable with several other Declutter options on.\r\n\r\nSend Logs button. Settings → Send Logs collects what TwitchMods logged since you opened the app into one file you can attach to a bug report. Proxy logins, tokens and chat messages are left out. Needs iOS 15 or later. The file also includes your previous session, so it still helps if you closed the app after the problem happened, and it still has your lines after a long session where iOS no longer gives them back.\r\n\r\nYour own wide emotes keep their size. A wide 7TV/BTTV/FFZ emote in a message you sent could shrink to a square a little while later, while the same emote from other people stayed wide, came out narrower than everyone else's, or came out far too big after you sent a different wide emote. Emotes picked from the suggestions while typing (like \":b\" → Binoculars) get their own size too. It now matches.\r\n\r\nEmotes in repeated messages. Some chat apps add a hidden character to a message when someone sends it twice in a row, which made the emote show as plain text. Those now show as emotes too.\r\n\r\nLong custom timeouts. For moderators: tapping a name → Timeout → Other and entering more than 999 seconds failed with \"Unable to timeout user.\" It now works like it does in Mod View.\r\n\r\nEmote Size in VOD chat replay. Large emotes now apply to chat replay on past broadcasts too. The line makes room for them, so nothing overlaps.\r\n\r\nLarge emotes make room. With Emote Size on Large, emotes no longer cover the words after them or the message below: the line makes space and the row gets taller.\r\n\r\nUpdated channel emotes show up. When a channel replaced a 7TV/BTTV/FFZ emote with a new one under the same name (a Christmas version, say), the app kept showing the old one. The new one now replaces it.\r\n\r\nHide Stories stays on. The stories row could come back after switching tabs or accounts. It's now hidden again whenever the feed reappears.\r\n\r\nSturdier Default Quality. If a Twitch update changes how the player reports its qualities, Default Quality now just stops instead of crashing the app.\r\n\r\nDownloads\r\n\r\n| File | Description |\r\n|------|-------------|\r\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.32.ipa\" | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\r\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.32-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\r\n| \"com.level3tjg.twitchadblock_0.1.32_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\r\n| \"com.level3tjg.twitchadblock_0.1.32_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
-          "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.4-0.1.32/tv.twitch-32.4-TwitchAdBlock-0.1.32.ipa",
-          "size": 200006925
         }
       ],
       "appPermissions": {
@@ -160,11 +160,11 @@
         }
       },
       "version": "32.4",
-      "buildVersion": "32.4-0.1.34",
-      "versionDate": "2026-12-14T20:37:11Z",
-      "versionDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.4-0.1.34\nUpstream asset: \"tv.twitch-32.4-TwitchAdBlock-0.1.34.ipa\"\n\nUpstream Release Notes\nWhat's New\n\nEmote picker loads much faster on far-away connections. When 7TV is slow to answer each request (common far from its servers), the picker no longer mistakes that for a slow connection: it keeps many downloads going and stops throwing away half-finished ones while you scroll.\n\nThe picker fills in top to bottom, and once everything on screen has loaded it keeps loading the rest of the channel's emotes in the background. Emotes that arrive while the picker is open show up without reopening it.\n\nEmote Storage setting. Chat → Emote Storage sets how much space saved emote images can use: 100 MB, 250 MB, 500 MB (default) or 1 GB.\n\nNo more blank space at the top of Live. With \"Hide From Channels You Follow\" on, the space it left could stay empty above the first stream.\n\nFollowing and unfollowing channels gets through. Twitch could turn the request down as failing its app check.\n\nOpen in TwitchMods follows you around twitch.tv. After moving to another page on the site (like a category), the banner's Open button now opens that page instead of the one you first landed on.\n\nAudio Only on DJ channels. Channels in Twitch's DJ program now offer Audio Only in the player settings like any other channel.\n\nDownloads\n\n| File | Description |\n|------|-------------|\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.34.ipa\" | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.34-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\n| \"com.level3tjg.twitchadblock_0.1.34_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\n| \"com.level3tjg.twitchadblock_0.1.34_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
-      "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.4-0.1.34/tv.twitch-32.4-TwitchAdBlock-0.1.34.ipa",
-      "size": 200132402
+      "buildVersion": "32.4-0.1.35",
+      "versionDate": "2026-12-16T20:54:21Z",
+      "versionDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.4-0.1.35\nUpstream asset: \"tv.twitch-32.4-TwitchAdBlock-0.1.35.ipa\"\n\nUpstream Release Notes\nWhat's New\r\n\r\nNew Belarus server with full quality. The built-in servers are now Portugal and Belarus (both up to 1080p), with Russia and Serbia kept as backups. This already reached your app through the server list.\r\n\r\nServer menu shows which servers are capped at 720p. Twitch only offers up to 720p through some servers (Russia and Serbia); they're now marked \"up to 720p\" in the country menu.\r\n\r\nFaster server picked when you open a stream. The app could stay on a server that had become much slower than the others (for example one it picked before it had finished checking them all). It now moves to a faster one when you open a stream, never in the middle of one.\r\n\r\nChat keeps up with the stream. Channels without a chat delay now show messages as soon as they arrive. Some streamers turn on a chat delay (2–6 seconds) so their mods can remove messages before viewers see them; that's kept unless you turn on the new Remove Chat Delay setting (Chat → Messages).\r\n\r\nEmote Size and Chat Text Size apply after a restart. Changing them while chat was open could leave some lines with small emotes and cut-off names. The settings now say to restart Twitch after changing them.\r\n\r\nFewer ways for Twitch to see your real country. With the proxy on, Twitch's app check, its sign-in session and the video player's own reports back to Twitch now go through the proxy too, not just the stream.\r\n\r\nHome feed previews go through the proxy. The feed fetched its stream previews straight from your own connection, so Twitch still saw your real country and put ads in them even with the proxy on. They now go through the proxy like every other stream.\r\n\r\nFewer wasted checks after proxy logins change. When the built-in servers get new passwords, the app stops re-testing the old ones in the background.\r\n\r\nDownloads\r\n\r\n| File | Description |\r\n|------|-------------|\r\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.35.ipa\" | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\r\n| \"tv.twitch-32.4-TwitchAdBlock-0.1.35-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\r\n| \"com.level3tjg.twitchadblock_0.1.35_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\r\n| \"com.level3tjg.twitchadblock_0.1.35_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
+      "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.4-0.1.35/tv.twitch-32.4-TwitchAdBlock-0.1.35.ipa",
+      "size": 200144394
     },
     {
       "name": "YouTube",
@@ -354,6 +354,17 @@
   "news": [
     {
       "appID": "tv.twitch",
+      "title": "32.4 - 16 Dec",
+      "identifier": "tv.twitch-release-32.4-0.1.35",
+      "caption": "Update for TwitchAdBlock available!",
+      "date": "2026-12-16T20:54:21Z",
+      "tintColor": "#9146FF",
+      "imageURL": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/twitch/news.png",
+      "notify": true,
+      "url": "https://github.com/tanakrit-d/tanakrits-repo/releases/tag/twitch-adblock-v32.4-0.1.35"
+    },
+    {
+      "appID": "tv.twitch",
       "title": "32.4 - 14 Dec",
       "identifier": "tv.twitch-release-32.4-0.1.34",
       "caption": "Update for TwitchAdBlock available!",
@@ -395,17 +406,6 @@
       "imageURL": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/balato_mp/news.png",
       "notify": true,
       "url": "https://github.com/tanakrit-d/tanakrits-repo/releases/tag/balatro-multiplayer-pvp-v1.0.9-1000.79.1"
-    },
-    {
-      "appID": "tv.twitch",
-      "title": "32.4 - 08 Dec",
-      "identifier": "tv.twitch-release-32.4-0.1.32",
-      "caption": "Update for TwitchAdBlock available!",
-      "date": "2026-12-08T23:13:47Z",
-      "tintColor": "#9146FF",
-      "imageURL": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/twitch/news.png",
-      "notify": true,
-      "url": "https://github.com/tanakrit-d/tanakrits-repo/releases/tag/twitch-adblock-v32.4-0.1.32"
     },
     {
       "appID": "com.google.ios.youtube",
