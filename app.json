@@ -122,19 +122,19 @@
       "versions": [
         {
           "version": "32.5",
+          "buildVersion": "32.5-0.1.41",
+          "date": "2026-12-27T17:51:27Z",
+          "localizedDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.5-0.1.41\nUpstream asset: \"tv.twitch-32.5-TwitchAdBlock-0.1.41.ipa\"\n\nUpstream Release Notes\nWhat's New\n\nKorean. TwitchMods settings show in Korean when Twitch is set to Korean (iOS Settings → Apps → Twitch → Language).\n\nKeep Deleted Messages fixes.\n- In your own channel, a message you delete is now marked by Twitch itself, with \"(Deleted by your name)\" after it. Only that message is marked, even if you sent the same text twice, and messages that are only emotes work too.\n- Sending the same text again no longer changes how the deleted one looks.\n- A faded message stays faded after you press and hold it.\n\nTapping the lock screen player opens Twitch on installs where it did nothing or only made the player bigger, such as ones signed with Feather or RyukSign. The Dynamic Island on those installs now works like the App Store app too: it shows the stream in audio only mode, but not while video plays. Thanks to YTMACE for the fix.\n\nFixed: past broadcasts ignoring taps on iOS 27.3.1. After turning the phone, tapping the video didn't bring up its buttons, so you couldn't go full screen, pause or skip.\n\nFixed: a \"Replying to\" pop-up when tapping the stream. It could open on any tap after watching a chat with replies in landscape or on iPad.\n\nHide Subscribe Buttons covers landscape and iPad too. Twitch is trying out Gift and Subscribe buttons over the video or at the top of chat there; the setting now hides those as well.\n\nHide Stream in Dynamic Island is removed. It's no longer needed for video, which now stays out of the Dynamic Island by itself.",
+          "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.5-0.1.41/tv.twitch-32.5-TwitchAdBlock-0.1.41.ipa",
+          "size": 200842336
+        },
+        {
+          "version": "32.5",
           "buildVersion": "32.5-0.1.40",
           "date": "2026-12-25T18:26:34Z",
           "localizedDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.5-0.1.40\nUpstream asset: \"tv.twitch-32.5-TwitchAdBlock-0.1.40.ipa\"\n\nUpstream Release Notes\nWhat's New\r\n\r\nKeep Deleted Messages fixes.\r\n- Deleting one message no longer marks another message from the same person as deleted (it happened most with messages that were only emotes, and stayed after reopening chat).\r\n- As a moderator with the Crossed Out style, deleted messages are faded as well as crossed out, so messages that are only emotes show as deleted too.\r\n- With 7TV/BTTV/FFZ emotes turned off, messages already in chat when it opened are now recognised when they're deleted.\r\n- After deleting your own message as a moderator, sending the same text or emote again no longer shows the new one as deleted.\r\n\r\nHide Stream in Dynamic Island (Playback settings, off by default). Keeps the stream out of the Dynamic Island while it plays in the background. The lock screen and Control Center player stays, without the title or picture, so pause still works.\r\n\r\nShow Full Reply Text (Chat settings, off by default). The \"Replying to @name: message\" line above a reply shows the whole message, not just its first line. Restart Twitch after turning it on or off.\r\n\r\nLandscape and iPad chat show what a reply answers, like portrait. Replies now have the \"Replying to @name: message\" line above them, with emotes, in place of the small name tag. (IPA only; on jailbroken phones, tap the name tag to see the message.)",
           "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.5-0.1.40/tv.twitch-32.5-TwitchAdBlock-0.1.40.ipa",
           "size": 200832980
-        },
-        {
-          "version": "32.5",
-          "buildVersion": "32.5-0.1.39",
-          "date": "2026-12-23T18:46:01Z",
-          "localizedDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.5-0.1.39\nUpstream asset: \"tv.twitch-32.5-TwitchAdBlock-0.1.39.ipa\"\n\nUpstream Release Notes\nWhat's New\n\nHighlight Replies and Mentions (Chat settings, off by default). Messages that reply to you or @mention you get a green highlight, so you can spot them in a busy chat.\n\nNew deleted message style: Red and Crossed Out. Deleted Message Style has a third choice that shows the red highlight and a line through the text, so deleted messages stand out from other highlights.\n\nHide Followers-Only and Unique Chat Bar (Declutter: Chat, off by default). Removes the bar above the chat box that says chat is in followers-only or unique chat mode, giving that space back to chat. If a message can't be sent, chat still tells you why.\n\nSee what a reply answers in landscape and iPad chat. There, Twitch marks a reply with only the name it answers. Tap that name to see the message.\n\nThe sponsor logo stays hidden after returning to the app. Unlocking the phone during background play could bring back a sponsor's logo above chat.\n\nSmoother streams with 7TV Paints on. When new paints arrived, chat redrew every line several times in a few seconds, which could make the stream stutter. Now it redraws at most once every 3 seconds.\n\nSkip Proxy for Channels works on every channel. Some channels load their stream from a newer Twitch address, and the list had no effect on them.\n\nDownloads\n\n| File | Description |\n|------|-------------|\n| \"tv.twitch-32.5-TwitchAdBlock-0.1.39.ipa\" | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\n| \"tv.twitch-32.5-TwitchAdBlock-0.1.39-no-plugins.ipa\" | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\n| \"com.level3tjg.twitchadblock_0.1.39_iphoneos-arm.deb\" | Rootful deb (unc0ver / checkra1n) |\n| \"com.level3tjg.twitchadblock_0.1.39_iphoneos-arm64.deb\" | Rootless deb (Dopamine / palera1n) |",
-          "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.5-0.1.39/tv.twitch-32.5-TwitchAdBlock-0.1.39.ipa",
-          "size": 200826179
         }
       ],
       "appPermissions": {
@@ -160,11 +160,11 @@
         }
       },
       "version": "32.5",
-      "buildVersion": "32.5-0.1.40",
-      "versionDate": "2026-12-25T18:26:34Z",
-      "versionDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.5-0.1.40\nUpstream asset: \"tv.twitch-32.5-TwitchAdBlock-0.1.40.ipa\"\n\nUpstream Release Notes\nWhat's New\r\n\r\nKeep Deleted Messages fixes.\r\n- Deleting one message no longer marks another message from the same person as deleted (it happened most with messages that were only emotes, and stayed after reopening chat).\r\n- As a moderator with the Crossed Out style, deleted messages are faded as well as crossed out, so messages that are only emotes show as deleted too.\r\n- With 7TV/BTTV/FFZ emotes turned off, messages already in chat when it opened are now recognised when they're deleted.\r\n- After deleting your own message as a moderator, sending the same text or emote again no longer shows the new one as deleted.\r\n\r\nHide Stream in Dynamic Island (Playback settings, off by default). Keeps the stream out of the Dynamic Island while it plays in the background. The lock screen and Control Center player stays, without the title or picture, so pause still works.\r\n\r\nShow Full Reply Text (Chat settings, off by default). The \"Replying to @name: message\" line above a reply shows the whole message, not just its first line. Restart Twitch after turning it on or off.\r\n\r\nLandscape and iPad chat show what a reply answers, like portrait. Replies now have the \"Replying to @name: message\" line above them, with emotes, in place of the small name tag. (IPA only; on jailbroken phones, tap the name tag to see the message.)",
-      "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.5-0.1.40/tv.twitch-32.5-TwitchAdBlock-0.1.40.ipa",
-      "size": 200832980
+      "buildVersion": "32.5-0.1.41",
+      "versionDate": "2026-12-27T17:51:27Z",
+      "versionDescription": "Upstream release: https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.5-0.1.41\nUpstream asset: \"tv.twitch-32.5-TwitchAdBlock-0.1.41.ipa\"\n\nUpstream Release Notes\nWhat's New\n\nKorean. TwitchMods settings show in Korean when Twitch is set to Korean (iOS Settings → Apps → Twitch → Language).\n\nKeep Deleted Messages fixes.\n- In your own channel, a message you delete is now marked by Twitch itself, with \"(Deleted by your name)\" after it. Only that message is marked, even if you sent the same text twice, and messages that are only emotes work too.\n- Sending the same text again no longer changes how the deleted one looks.\n- A faded message stays faded after you press and hold it.\n\nTapping the lock screen player opens Twitch on installs where it did nothing or only made the player bigger, such as ones signed with Feather or RyukSign. The Dynamic Island on those installs now works like the App Store app too: it shows the stream in audio only mode, but not while video plays. Thanks to YTMACE for the fix.\n\nFixed: past broadcasts ignoring taps on iOS 27.3.1. After turning the phone, tapping the video didn't bring up its buttons, so you couldn't go full screen, pause or skip.\n\nFixed: a \"Replying to\" pop-up when tapping the stream. It could open on any tap after watching a chat with replies in landscape or on iPad.\n\nHide Subscribe Buttons covers landscape and iPad too. Twitch is trying out Gift and Subscribe buttons over the video or at the top of chat there; the setting now hides those as well.\n\nHide Stream in Dynamic Island is removed. It's no longer needed for video, which now stays out of the Dynamic Island by itself.",
+      "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/twitch-adblock-v32.5-0.1.41/tv.twitch-32.5-TwitchAdBlock-0.1.41.ipa",
+      "size": 200842336
     },
     {
       "name": "YouTube",
@@ -354,6 +354,17 @@
   "news": [
     {
       "appID": "tv.twitch",
+      "title": "32.5 - 27 Dec",
+      "identifier": "tv.twitch-release-32.5-0.1.41",
+      "caption": "Update for TwitchAdBlock available!",
+      "date": "2026-12-27T17:51:27Z",
+      "tintColor": "#9146FF",
+      "imageURL": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/twitch/news.png",
+      "notify": true,
+      "url": "https://github.com/tanakrit-d/tanakrits-repo/releases/tag/twitch-adblock-v32.5-0.1.41"
+    },
+    {
+      "appID": "tv.twitch",
       "title": "32.5 - 25 Dec",
       "identifier": "tv.twitch-release-32.5-0.1.40",
       "caption": "Update for TwitchAdBlock available!",
@@ -373,17 +384,6 @@
       "imageURL": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/apollo/news.png",
       "notify": true,
       "url": "https://github.com/tanakrit-d/tanakrits-repo/releases/tag/apollo-reborn-glass-v4.3.0"
-    },
-    {
-      "appID": "tv.twitch",
-      "title": "32.5 - 23 Dec",
-      "identifier": "tv.twitch-release-32.5-0.1.39",
-      "caption": "Update for TwitchAdBlock available!",
-      "date": "2026-12-23T18:46:01Z",
-      "tintColor": "#9146FF",
-      "imageURL": "https://raw.githubusercontent.com/tanakrit-d/tanakrits-repo/refs/heads/main/images/twitch/news.png",
-      "notify": true,
-      "url": "https://github.com/tanakrit-d/tanakrits-repo/releases/tag/twitch-adblock-v32.5-0.1.39"
     },
     {
       "appID": "com.google.ios.youtube",
