@@ -329,7 +329,7 @@
           "buildVersion": "1000.46.1",
           "date": "2026-11-10T11:46:59Z",
           "localizedDescription": "Upstream release: https://github.com/tanakrit-d/balatro-ios-mod-builder/releases/tag/pokermon-3.9.1-1000.46.1\nUpstream asset: \"b-pokermon.3.9.1-1000.46.1.ipa\"\n\nUpstream Release Notes\nBuild commit: \"8c84e74b64c1980189e3a2465a9858161f20994c\". Exact dependencies are recorded in \"versions.lock.json\".\n\nMobile package revision: \"46.1\". iOS build: \"1000.46.1\".",
-          "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/balatro-pokermon-v3.9.1-1000.46.1/b-pokermon.3.9.1-1000.46.1.ipa",
+          "downloadURL": "https://github.com/tanakrit-d/balatro-ios-mod-builder/releases/download/pokermon-3.9.1-1000.46.1/b-pokermon.3.9.1-1000.46.1.ipa",
           "size": 125802762,
           "minOSVersion": "15.0"
         },
@@ -347,7 +347,7 @@
       "buildVersion": "1000.46.1",
       "versionDate": "2026-11-10T11:46:59Z",
       "versionDescription": "Upstream release: https://github.com/tanakrit-d/balatro-ios-mod-builder/releases/tag/pokermon-3.9.1-1000.46.1\nUpstream asset: \"b-pokermon.3.9.1-1000.46.1.ipa\"\n\nUpstream Release Notes\nBuild commit: \"8c84e74b64c1980189e3a2465a9858161f20994c\". Exact dependencies are recorded in \"versions.lock.json\".\n\nMobile package revision: \"46.1\". iOS build: \"1000.46.1\".",
-      "downloadURL": "https://github.com/tanakrit-d/tanakrits-repo/releases/download/balatro-pokermon-v3.9.1-1000.46.1/b-pokermon.3.9.1-1000.46.1.ipa",
+      "downloadURL": "https://github.com/tanakrit-d/balatro-ios-mod-builder/releases/download/pokermon-3.9.1-1000.46.1/b-pokermon.3.9.1-1000.46.1.ipa",
       "size": 125802762
     }
   ],
